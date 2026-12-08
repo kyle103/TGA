@@ -6,22 +6,14 @@ Official implementation of **"Text-Guided Geometric Adaptation in Feature Space 
 
 Efficient open-vocabulary segmentation for remote sensing imagery, built on [CAT-Seg](https://github.com/KU-CVLAB/CAT-Seg) and [OVRS](https://github.com/caoql98/OVRS).
 
+<div align="center">
+  <img src="assets/architecture.png" alt="Model architecture" width="100%">
+</div>
+
 ## Highlights
 
 - **Single-encoder multi-view synthesis.** `TGA` renders geometrically-augmented dense features *in feature space* — PE-decoupled rotation, text-conditioned FiLM modulation, and a fixed physical-degradation operator (blur + sub-pixel roll) — so the visual encoder runs exactly once.
 - **Adaptive cost-volume refinement.** `HGAR` reconstructs the noisy class-conditioned cost volume with dual-branch (local-window + global-pool) attention, Dynamic Gated Injection, and a Locally-Enhanced FFN, recovering sharp boundaries and weak zero-shot activations.
-
-## Code ↔ Paper
-
-| Module | File |
-| --- | --- |
-| TGA (geometric adapter + FiLM) | `cat_seg/third_party/adapter_textFiLM.py` |
-| HGAR (dual-branch refinement) | `cat_seg/modeling/transformer/model_lrsa_HiLo.py` |
-| Predictor | `cat_seg/modeling/transformer/cat_seg_predictor_textFiLM_HiLo.py` |
-| Head (module routing) | `cat_seg/modeling/heads/cat_seg_head.py` |
-| Model entry | `cat_seg/cat_seg_model.py` |
-| Training / evaluation | `train_net.py`, `run.sh`, `eval.sh` |
-| Configs | `configs/vitb_384.yaml` (iSAID), `configs/vitb_384_DLRSD.yaml` (DLRSD) |
 
 ## Datasets
 
