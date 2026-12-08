@@ -1,0 +1,60 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Checkpoints / weights / model artifacts
+*.pth
+*.pt
+*.ckpt
+*.pth.tar
+*.pkl
+*.safetensors
+*.bin
+*.onnx
+*.engine
+*.trt
+
+# Training / evaluation outputs
+outputs/
+logs/
+runs/
+checkpoints/
+work_dirs/
+*.out
+*.log
+
+# Raw data & annotations (large)
+/data/
+datasets/*.png
+datasets/*.jpg
+datasets/*.tif
+datasets/*.jsonl
+*.tar.gz
+*.zip
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secret / environment
+.env
+*.key
